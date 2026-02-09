@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MoM Generator</title>
+</head>
+
+<body style="font-family: Arial; max-width: 800px; margin: 40px auto;">
+
+<h2>Faculty MoM Generator</h2>
+
+<textarea id="transcript"
+rows="15"
+style="width:100%;"
+placeholder="Paste Firefly transcript here"></textarea>
+
+<br><br>
+
+<button onclick="generate()">Generate MoM</button>
+
+<p id="status"></p>
+
+<script>
+async function generate() {
+
+  const text = document.getElementById("transcript").value;
+  const status = document.getElementById("status");
+
+  status.innerText = "Generating...";
+
+  const res = await fetch("/generate-mom", {
+    method: "POST",
+    headers: { "Content-Type": "text/plain" },
+    body: text
+  });
+
+  const blob = await res.blob();
+
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "mom.docx";
+  a.click();
+
+  status.innerText = "Downloaded ✅";
+}
+</script>
+
+</body>
+</html>
